@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Student Wellness Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .mood-tracker .icon {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .stress-meter .icon {
+            background: #feca57;
+            color: white;
+        }
+
+        .goals .icon {
+            background: #48dbfb;
+            color: white;
+        }
+
+        .resources .icon {
+            background: #ff9ff3;
+            color: white;
+        }
+
+        .mood-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .mood-btn {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .mood-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .mood-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .stress-level {
+            margin: 15px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+            margin: 10px 0;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+
+        .goals-list {
+            list-style: none;
+        }
+
+        .goals-list li {
+            padding: 10px;
+            background: #f8f9fa;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .goal-completed {
+            background: #d4edda !important;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 0.8em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .resource-links {
+            list-style: none;
+        }
+
+        .resource-links li {
+            margin: 10px 0;
+        }
+
+        .resource-links a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+        .resource-links a:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .mood-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🧠 MindWell</h1>
+            <p>Your Personal Student Wellness & Mental Health Companion</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Mood Tracker Card -->
+            <div class="card mood-tracker">
+                <h3><span class="icon">😊</span>Daily Mood Tracker</h3>
+                <p>How are you feeling today?</p>
+                <div class="mood-buttons">
+                    <button class="mood-btn" data-mood="😢" onclick="selectMood(this, 'sad')">😢 Sad</button>
+                    <button class="mood-btn" data-mood="😐" onclick="selectMood(this, 'neutral')">😐 Neutral</button>
+                    <button class="mood-btn" data-mood="😊" onclick="selectMood(this, 'happy')">😊 Happy</button>
+                    <button class="mood-btn" data-mood="😍" onclick="selectMood(this, 'excited')">😍 Excited</button>
+                </div>
+                <button class="btn" onclick="saveMood()">Save Mood</button>
+                <div id="mood-message" style="margin-top: 10px; color: green; font-weight: bold;"></div>
+            </div>
+
+            <!-- Stress Level Monitor -->
+            <div class="card stress-meter">
+                <h3><span class="icon">📊</span>Stress Level Monitor</h3>
+                <div class="stress-level">
+                    <label for="stress-slider">Current Stress Level: <span id="stress-value">5</span>/10</label>
+                    <input type="range" id="stress-slider" class="slider" min="1" max="10" value="5" 
+                           oninput="updateStressLevel(this.value)">
+                    <div id="stress-advice" style="margin-top: 10px; padding: 10px; background: #f0f0f0; border-radius: 8px;">
+                        Moderate stress level. Consider taking short breaks.
+                    </div>
+                </div>
+                <button class="btn" onclick="saveStressLevel()">Log Stress Level</button>
+            </div>
+
+            <!-- Wellness Goals -->
+            <div class="card goals">
+                <h3><span class="icon">🎯</span>Wellness Goals</h3>
+                <ul class="goals-list" id="goals-list">
+                    <li>
+                        Drink 8 glasses of water daily
+                        <button class="btn btn-small" onclick="toggleGoal(this)">Complete</button>
+                    </li>
+                    <li>
+                        Get 8 hours of sleep
+                        <button class="btn btn-small" onclick="toggleGoal(this)">Complete</button>
+                    </li>
+                    <li>
+                        Exercise for 30 minutes
+                        <button class="btn btn-small" onclick="toggleGoal(this)">Complete</button>
+                    </li>
+                    <li>
+                        Practice mindfulness for 10 minutes
+                        <button class="btn btn-small" onclick="toggleGoal(this)">Complete</button>
+                    </li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="goals-progress"></div>
+                </div>
+                <p id="goals-text">Progress: 0/4 goals completed</p>
+                <button class="btn" onclick="addGoal()">Add New Goal</button>
+            </div>
+
+            <!-- Mental Health Resources -->
+            <div class="card resources">
+                <h3><span class="icon">📚</span>Mental Health Resources</h3>
+                <ul class="resource-links">
+                    <li><a href="#" onclick="openModal('breathing')">🌬️ Breathing Exercises</a></li>
+                    <li><a href="#" onclick="openModal('meditation')">🧘 Guided Meditation</a></li>
+                    <li><a href="#" onclick="openModal('tips')">💡 Stress Management Tips</a></li>
+                    <li><a href="#" onclick="openModal('emergency')">🚨 Emergency Contacts</a></li>
+                </ul>
+                <button class="btn" onclick="openModal('journal')">Open Journal</button>
+            </div>
+        </div>
+
+        <!-- Statistics Dashboard -->
+        <div class="card">
+            <h3>📈 Your Wellness Statistics</h3>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="days-tracked">7</div>
+                    <div>Days Tracked</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="avg-mood">😊</div>
+                    <div>Average Mood</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="goals-completed">12</div>
+                    <div>Goals Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="streak">3</div>
+                    <div>Day Streak</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Resources -->
+    <div id="resourceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables to store user data
+        let userData = {
+            moods: [],
+            stressLevels: [],
+            goals: {
+                completed: 0,
+                total: 4
+            },
+            stats: {
+                daysTracked: 7,
+                avgMood: '😊',
+                goalsCompleted: 12,
+                streak: 3
+            }
+        };
+
+        // Mood Tracking Functions
+        function selectMood(button, mood) {
+            // Remove selected class from all mood buttons
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked button
+            button.classList.add('selected');
+            
+            // Store selected mood
+            userData.selectedMood = mood;
+        }
+
+        function saveMood() {
+            if (userData.selectedMood) {
+                // Save mood with timestamp
+                userData.moods.push({
+                    mood: userData.selectedMood,
+                    timestamp: new Date().toISOString()
+                });
+                
+                // Show confirmation message
+                document.getElementById('mood-message').textContent = 'Mood saved successfully! 🎉';
+                
+                // Clear message after 3 seconds
+                setTimeout(() => {
+                    document.getElementById('mood-message').textContent = '';
+                }, 3000);
+                
+                console.log('Mood saved:', userData.selectedMood);
+            } else {
+                alert('Please select a mood first!');
+            }
+        }
+
+        // Stress Level Functions
+        function updateStressLevel(value) {
+            document.getElementById('stress-value').textContent = value;
+            
+            const adviceElement = document.getElementById('stress-advice');
+            let advice = '';
+            
+            if (value <= 3) {
+                advice = 'Low stress level. You\'re doing great! Keep it up! 😊';
+                adviceElement.style.background = '#d4edda';
+            } else if (value <= 6) {
+                advice = 'Moderate stress level. Consider taking short breaks and deep breathing. 🌬️';
+                adviceElement.style.background = '#fff3cd';
+            } else {
+                advice = 'High stress level. Try relaxation techniques or talk to someone you trust. 🤗';
+                adviceElement.style.background = '#f8d7da';
+            }
+            
+            adviceElement.textContent = advice;
+        }
+
+        function saveStressLevel() {
+            const stressLevel = document.getElementById('stress-slider').value;
+            
+            userData.stressLevels.push({
+                level: parseInt(stressLevel),
+                timestamp: new Date().toISOString()
+            });
+            
+            alert('Stress level logged successfully!');
+            console.log('Stress level saved:', stressLevel);
+        }
+
+        // Goals Functions
+        function toggleGoal(button) {
+            const goalItem = button.parentElement;
+            
+            if (goalItem.classList.contains('goal-completed')) {
+                // Uncomplete goal
+                goalItem.classList.remove('goal-completed');
+                button.textContent = 'Complete';
+                userData.goals.completed--;
+            } else {
+                // Complete goal
+                goalItem.classList.add('goal-completed');
+                button.textContent = 'Completed ✓';
+                userData.goals.completed++;
+            }
+            
+            updateGoalsProgress();
+        }
+
+        function updateGoalsProgress() {
+            const progress = (userData.goals.completed / userData.goals.total) * 100;
+            document.getElementById('goals-progress').style.width = progress + '%';
+            document.getElementById('goals-text').textContent = 
+                `Progress: ${userData.goals.completed}/${userData.goals.total} goals completed`;
+        }
+
+        function addGoal() {
+            const goalText = prompt('Enter your new wellness goal:');
+            if (goalText && goalText.trim() !== '') {
+                const goalsList = document.getElementById('goals-list');
+                const newGoal = document.createElement('li');
+                newGoal.innerHTML = `
+                    ${goalText.trim()}
+                    <button class="btn btn-small" onclick="toggleGoal(this)">Complete</button>
+                `;
+                goalsList.appendChild(newGoal);
+                
+                userData.goals.total++;
+                updateGoalsProgress();
+            }
+        }
+
+        // Modal Functions
+        function openModal(type) {
+            const modal = document.getElementById('resourceModal');
+            const modalBody = document.getElementById('modal-body');
+            
+            let content = '';
+            
+            switch(type) {
+                case 'breathing':
+                    content = `
+                        <h2>🌬️ Breathing Exercises</h2>
+                        <div style="text-align: center; padding: 20px;">
+                            <h3>4-7-8 Breathing Technique</h3>
+                            <p>1. Inhale for 4 counts</p>
+                            <p>2. Hold for 7 counts</p>
+                            <p>3. Exhale for 8 counts</p>
+                            <p>4. Repeat 4 times</p>
+                            <button class="btn" onclick="startBreathingExercise()">Start Exercise</button>
+                            <div id="breathing-guide" style="margin-top: 20px; font-size: 1.5em;"></div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'meditation':
+                    content = `
+                        <h2>🧘 Guided Meditation</h2>
+                        <p>Take a few minutes to center yourself with these meditation practices:</p>
+                        <ul style="text-align: left; margin: 20px 0;">
+                            <li><strong>Body Scan:</strong> Start from your toes and slowly focus on each part of your body</li>
+                            <li><strong>Mindful Breathing:</strong> Focus only on your breath, in and out</li>
+                            <li><strong>Loving-Kindness:</strong> Send positive thoughts to yourself and others</li>
+                            <li><strong>Visualization:</strong> Imagine a peaceful, safe place</li>
+                        </ul>
+                        <button class="btn" onclick="startTimer(5)">5 Min Session</button>
+                        <button class="btn" onclick="startTimer(10)">10 Min Session</button>
+                    `;
+                    break;
+                    
+                case 'tips':
+                    content = `
+                        <h2>💡 Stress Management Tips</h2>
+                        <ul style="text-align: left; margin: 20px 0; line-height: 1.6;">
+                            <li><strong>Time Management:</strong> Use a planner and prioritize tasks</li>
+                            <li><strong>Physical Activity:</strong> Regular exercise reduces stress hormones</li>
+                            <li><strong>Healthy Sleep:</strong> Aim for 7-9 hours of quality sleep</li>
+                            <li><strong>Social Support:</strong> Connect with friends and family</li>
+                            <li><strong>Limit Caffeine:</strong> Too much can increase anxiety</li>
+                            <li><strong>Practice Gratitude:</strong> Write down 3 things you're grateful for daily</li>
+                            <li><strong>Learn to Say No:</strong> Don't overcommit yourself</li>
+                        </ul>
+                    `;
+                    break;
+                    
+                case 'emergency':
+                    content = `
+                        <h2>🚨 Emergency Contacts</h2>
+                        <div style="text-align: left; margin: 20px 0; line-height: 2;">
+                            <p><strong>Crisis Text Line:</strong> Text HOME to 741741</p>
+                            <p><strong>National Suicide Prevention Lifeline:</strong> 988</p>
+                            <p><strong>Campus Counseling Center:</strong> [Your School Number]</p>
+                            <p><strong>Student Health Services:</strong> [Your School Number]</p>
+                            <p><strong>Emergency Services:</strong> 911</p>
+                        </div>
+                        <p style="color: #e74c3c; font-weight: bold;">
+                            If you're having thoughts of self-harm, please reach out immediately. You're not alone.
+                        </p>
+                    `;
+                    break;
+                    
+                case 'journal':
+                    content = `
+                        <h2>📝 Daily Journal</h2>
+                        <p>Take a moment to reflect on your day:</p>
+                        <textarea id="journal-entry" style="width: 100%; height: 200px; margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit;" 
+                                  placeholder="How was your day? What are you grateful for? What challenges did you face?"></textarea>
+                        <button class="btn" onclick="saveJournalEntry()">Save Entry</button>
+                    `;
+                    break;
+            }
+            
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('resourceModal').style.display = 'none';
+        }
+
+        function startBreathingExercise() {
+            const guide = document.getElementById('breathing-guide');
+            let step = 0;
+            const steps = ['Inhale (4s)', 'Hold (7s)', 'Exhale (8s)', 'Rest (2s)'];
+            const durations = [4000, 7000, 8000, 2000];
+            
+            function nextStep() {
+                if (step < steps.length) {
+                    guide.textContent = steps[step];
+                    guide.style.color = step === 2 ? '#e74c3c' : '#667eea';
+                    
+                    setTimeout(() => {
+                        step++;
+                        nextStep();
+                    }, durations[step] || 1000);
+                } else {
+                    guide.textContent = 'Exercise Complete! 🎉';
+                    guide.style.color = '#28a745';
+                }
+            }
+            
+            nextStep();
+        }
+
+        function startTimer(minutes) {
+            alert(`Starting ${minutes}-minute meditation session. Find a comfortable position and close your eyes.`);
+            // In a real app, you would implement a proper timer with audio guidance
+        }
+
+        function saveJournalEntry() {
+            const entry = document.getElementById('journal-entry').value;
+            if (entry.trim() !== '') {
+                // In a real app, you would save this to a database
+                alert('Journal entry saved successfully!');
+                console.log('Journal entry saved:', entry);
+                closeModal();
+            } else {
+                alert('Please write something in your journal first.');
+            }
+        }
+
+        // Initialize the app
+        function initializeApp() {
+            updateGoalsProgress();
+            console.log('MindWell Platform Initialized');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('resourceModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Initialize app when page loads
+        window.onload = initializeApp;
+    </script>
+</body>
+</html>
